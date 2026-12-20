@@ -1,0 +1,13 @@
+.progress {
+  margin-top: 9px;
+  font-size: 12px;
+  color: var(--muted);
+  gap: 10px;
+}
+
+@media (max-width: 700px) {
+  .progress {
+    position: absolute;
+    inset: auto 16px 10px;
+  }
+}

@@ -1,0 +1,10 @@
+.tools {
+  gap: 24px;
+  margin-bottom: 14px;
+}
+
+.tools .round {
+  width: 56px;
+  height: 56px;
+  background: var(--green);
+}

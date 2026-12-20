@@ -1,0 +1,41 @@
+header {
+  padding: 36px var(--pad) 26px;
+  gap: 28px;
+  align-items: flex-end;
+  font-weight: bold;
+  background: linear-gradient(155deg,#914d63,#482633);
+}
+
+header .cover {
+  width: clamp(150px, 23vh, 240px);
+  box-shadow: 0 10px 32px #16081266;
+  border-radius: 8px;
+}
+
+h1 {
+  margin: 10px 0 18px;
+  font-size: min(7vw, 96px);
+  letter-spacing: -.055em;
+}
+
+header span {
+  font-weight: normal;
+  color: #eee;
+}
+
+@media (max-width: 700px) {
+  header {
+    gap: 14px;
+    font-size: 12px;
+    padding-top: 24px;
+  }
+
+  header .cover {
+    width: 29vw;
+  }
+
+  h1 {
+    margin: 7px 0 10px;
+    font-size: 8vw;
+  }
+}

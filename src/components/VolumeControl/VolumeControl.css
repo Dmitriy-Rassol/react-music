@@ -1,0 +1,11 @@
+.volume {
+  justify-self: end;
+  gap: 10px;
+  width: 138px;
+}
+
+@media (max-width: 700px) {
+  .volume {
+    display: none;
+  }
+}

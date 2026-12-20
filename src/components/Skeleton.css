@@ -1,0 +1,18 @@
+.skeleton {
+  margin: 18px var(--pad);
+  height: 44px;
+  background: linear-gradient(90deg,#333 44px,transparent 44px 60px,#252525 60px);
+  border-radius: 5px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .skeleton {
+    animation: pulse .8s alternate infinite;
+  }
+
+  @keyframes pulse {
+    to {
+      opacity: .45;
+    }
+  }
+}

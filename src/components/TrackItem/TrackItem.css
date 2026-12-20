@@ -1,0 +1,14 @@
+.row strong {
+  justify-self: start;
+  color: white;
+  font-size: 16px;
+}
+
+.row[aria-current=true] strong,
+.row svg:not(.heading svg) {
+  color: var(--green);
+}
+
+button.row:hover {
+  background: #ffffff15;
+}
