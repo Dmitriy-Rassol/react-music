@@ -1,76 +1,38 @@
-# React + TypeScript + Vite
+# React Music
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+[Открыть плеер на GitHub Pages](https://dmitriy-rassol.github.io/react-music/)
 
-Currently, two official plugins are available:
+Музыкальный плеер на React и TypeScript с шестью треками и адаптивным интерфейсом в стиле Spotify. Выберите трек в списке или нажмите зелёную кнопку, чтобы начать прослушивание.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Возможности
 
-## React Compiler
+- Пауза, перемотка и переход между треками.
+- Случайный порядок воспроизведения и повтор одного трека.
+- Регулировка громкости и отключение звука на компьютере.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Локальный запуск
 
-## Expanding the ESLint configuration
+Понадобятся Git, Node.js 24 и npm.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+git clone https://github.com/Dmitriy-Rassol/react-music.git
+cd react-music
+npm ci
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+Откройте адрес, который Vite выведет в терминале. API-ключи и файл окружения не нужны.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Как устроен плеер
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+В [src/App.tsx](src/App.tsx) хранятся плейлист и логика воспроизведения. При открытии страницы `useEffect` запускает таймер на случайное время от 1 до 3 секунд. Пока таймер работает, на месте треков видны анимированные заглушки. За воспроизведение отвечает один элемент `<audio>`, доступный через `useRef`.
 
-```
-# react-music
+Чтобы добавить трек, положите MP3 в [public/audio](public/audio), а квадратную PNG-обложку в [public/covers](public/covers). Добавьте название и длительность в секундах в массив `playlist`. Например, для записи `{ title: "Rain", seconds: 42 }` понадобятся файлы `rain.mp3` и `rain.png`. Регистр важен.
+
+## Проверка и публикация
+
+- `npm run lint` проверяет код с помощью ESLint.
+- `npm run build` проверяет типы и собирает сайт в папку `dist`.
+- `npm run preview` запускает локальный просмотр сборки.
+
+После каждого push в `main` [GitHub Actions](https://github.com/Dmitriy-Rassol/react-music/actions/workflows/pages.yml) собирает сайт с базовым путём `/react-music/` и публикует его на GitHub Pages.
